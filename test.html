@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Homepage Thrive</title>
+    <link rel="icon" type="image/x-icon" href="/images/google-logo-fill.svg">
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const button = document.querySelector(".form-button");
+            button.addEventListener("click", function (e) {
+                e.preventDefault(); // Prevent form submission
+                alert("Button clicked!");
+            });
+        });
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1 style="font-weight: 800; color: red; text-transform: uppercase;">
+        This is a
+        <span>Heading</span>
+    </h1>
+    <h2 thrive>This is a Heading</h2>
+    <h3>This is a Heading</h3>
+    <h4>This is a Heading</h4>
+    <h5 style="font-size: 34px;">This is a Heading</h5>
+    <h6>This is a Heading</h6>
+    <p class="test-div">
+        <span style="text-decoration: underline;">Lorem ipsum dolor sit amet</span>
+        elit. Quis, rerum iusto! Quibusdam sapiente ex ratione praesentium repudiandae, veritatis consectetur culpa
+        omnis error molestiae amet nesciunt nam perferendis ea corporis ipsa.
+    </p>
+    <div class="hello-world test-div">
+        <p>Hello World</p>
+        <em>
+            <p>Hello World</p>
+        </em>
+    </div>
+    <div>
+        <a href="https://www.google.com" target="_self" style="color: red;">This is a link</a>
+        <!--hello this is my Comment -->
+        <!--Hello this is thrive Africa
+This is a new line-->
+        <img src="image.jpg" class="anime-image" alt="image of a cat" width="200" height="200">
+        <table>
+            <tr>
+                <th style="border: 1px solid red;">Name</th>
+                <th style="border: 1px solid red;">Age</th>
+                <th style="border: 1px solid red;">City</th>
+            </tr>
+            <tr>
+                <td>John</td>
+                <td>25</td>
+                <td>New York</td>
+            </tr>
+            <tr>
+                <td>Jane</td>
+                <td>26</td>
+                <td>Los Angeles</td>
+            </tr>
+        </table>
+    </div>
+    <ol type="I">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Cherry</li>
+    </ol>
+    <ul>
+        <li>Range Rover Evoque</li>
+        <li> New Wig</li>
+        <li>Trip Dubai</li>
+        <li>50k Cedis</li>
+        <li>Iphone 17 Pro Max</li>
+    </ul>
+    <h1>
+        This is my second Heading
+        <span>Heading</span>
+    </h1>
+    <!-- <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/wyKgkWA5DGE?si=hweCXaJ-YkwCPn6Y"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+        ></iframe> -->
+    <form action="/submit" method="post">
+        <label for="name">Name:</label>
+        <input type="radio" value="UCC" id="name" name="name" value="Jane Doe" placeholder="Jane Doe" required>
+        <input type="submit" id="name" value="Jane Doe" placeholder="Jane Doe" required>
+        <br>
+        <br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        <br>
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <br>
+        <br>
+        <button type="submit" class="form-button">Submit</button>
+        <br>
+        <br>
+        <input type="submit" value="Submit">
+    </form>
+    <video width="320" height="240" autoplay muted loop>
+        <source src="mov_bbb.mp4" type="video/mp4">
+        <source src="mov_bbb.ogg" type="video/ogg">
+        Your browser does not support the video tag.
+    </video>
+    <audio controls>
+        <source src="horse.ogg" type="audio/ogg">
+        <source src="horse.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+</body>
+
+</html>

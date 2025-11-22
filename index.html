@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Money - Homepage</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- <style>
+        
+    </style> -->
+</head>
+
+<body>
+    <!-- navbar -->
+    <nav>
+        <div id="nav-container">
+            <a href="/" class="logo "><img src="logo.png" class="logo-image" alt="logo"></a>
+            <button class="nav-menu-button">Menu</button>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+                <ul>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/signup">Sign Up</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <!-- hero -->
+        <section style="position: relative;">
+            <div class="hero-content">
+                <h1 id="main-heading" class="hero-title ">The Smarter way to Invest your <span
+                        class="hero-title-highlight">Money</span></h1>
+                <p class="hero-content-text">Access 40,000+ instruments – across asset classes – to trade, hedge and
+                    invest from a single account.</p>
+                <button class="hero-cta">Discover it now</button>
+                <img src="hero-image.png" alt="hero image" class="hero-image">
+                <!-- <img src="hero-image.png" alt="hero image" class="hero-image">
+            <img src="hero-image.png" alt="hero image" class="hero-image">
+            <img src="hero-image.png" alt="hero image" class="hero-image"> -->
+                <img src="vector-left.svg" class="vector-left" alt="vector-left">
+                <img src="vector-right.svg" class="vector-right" alt="vector-right">
+                <p id="results"></p>
+                <input type="number" id="user-age">
+                <button id="submit-button">Submit your age</button>
+                <p id="age-result-over" style="display: none;">User is above 18</p>
+                <p id="age-result-18" style="display: none;">User is 18</p>
+                <p id="age-result-under" style="display: none;">User is below 18</p>
+
+                <div style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 20px;">
+                    <h3>JavaScript Loops Demo</h3>
+                    <button id="loop-btn">Run Loop Examples</button>
+                    <div id="loop-output"
+                        style="background: #f4f4f4; padding: 10px; margin-top: 10px; white-space: pre-wrap; font-family: monospace;">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+
+        const results = document.getElementById('results');
+        const userInput = document.getElementById('user-age');
+        const submitButton = document.getElementById('submit-button');
+
+        function getCurrentYear() {
+            const currentYear = new Date().getFullYear();
+            return currentYear;
+        }
+        function getYearofBirth(age) {
+            const yearOfBirth = getCurrentYear() - age;
+            return yearOfBirth;
+        }
+
+        function getCentury() {
+            const age = userInput.value;
+            const yearOfBirth = getYearofBirth(age);
+            const century = Math.ceil(yearOfBirth / 100);
+            return century;
+        }
+
+        submitButton.addEventListener('click', () => {
+            results.innerText = getYearofBirth(userInput.value) + ' ' + getCentury() + ' century';
+        });
+
+        const ageResultOver = document.getElementById('age-result-over');
+        const ageResultUnder = document.getElementById('age-result-under');
+        const ageResult18 = document.getElementById('age-result-18');
+
+        submitButton.addEventListener('click', () => {
+            if (userInput.value > 18) {
+                ageResultOver.style.display = 'block';
+                ageResultUnder.style.display = 'none';
+                ageResult18.style.display = 'none';
+            } else if (userInput.value == 18) {
+                ageResult18.style.display = 'block';
+                ageResultOver.style.display = 'none';
+                ageResultUnder.style.display = 'none';
+            } else {
+                ageResultOver.style.display = 'none';
+                ageResultUnder.style.display = 'block';
+                ageResult18.style.display = 'none';
+            }
+        });
+
+        // --- Loop Examples Implementation ---
+        const loopBtn = document.getElementById('loop-btn');
+        const loopOutput = document.getElementById('loop-output');
+
+        loopBtn.addEventListener('click', () => {
+            let outputText = "";
+
+            // 1. Standard for loop
+            outputText += "--- 1. Standard for loop ---\n";
+            for (let i = 0; i <= 5; i++) {
+                outputText += "Iteration number: " + i + "\n";
+            }
+
+            // 2. for...of loop
+            outputText += "\n--- 2. for...of loop (Arrays) ---\n";
+            const fruits = ['Apple', 'Banana', 'Cherry', 'Mango'];
+            for (const fruit of fruits) {
+                outputText += "Fruit: " + fruit + "\n";
+            }
+
+            // 3. for...in loop
+            outputText += "\n--- 3. for...in loop (Objects) ---\n";
+            const person = { name: "Charles", age: 30, city: "New York" };
+            for (const key in person) {
+                outputText += key + ": " + person[key] + "\n";
+            }
+
+            // 4. while loop
+            outputText += "\n--- 4. while loop ---\n";
+            let count = 0;
+            while (count < 3) {
+                outputText += "Count is: " + count + "\n";
+                count++
+            }
+
+            // 5. do...while loop
+            outputText += "\n--- 5. do...while loop ---\n";
+            let j = 0;
+            do {
+                outputText += "This runs at least once. j=" + j + "\n";
+                j++;
+            } while (j < 0);
+
+            loopOutput.innerText = outputText;
+        });
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
